@@ -49,7 +49,7 @@ Setting up Klipper requires a `printer.cfg` file that tells the firmware about y
 1. **Starting from a base config** - Select your motherboard from a list of supported boards
 2. **Visual section management** - Enable/disable config sections with checkboxes
 3. **Automatic adjustments** - Bed size, endstop positions, and probe offsets are calculated
-4. **Multi-MCU support** - Add toolhead boards, expansion boards, or Raspberry Pi as secondary MCUs
+4. **Multi-MCU support** - Add toolhead boards, expansion boards, or the host as secondary MCUs
 5. **Include file management** - Easily add common includes like mainsail.cfg or macros.cfg
 
 ---
