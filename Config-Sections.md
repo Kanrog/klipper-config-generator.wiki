@@ -1,11 +1,13 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>Config Sections</h1>
-<p>The Config Sections panel lets you enable or disable individual parts of your Klipper configuration.</p>
-<hr>
-<h2>Understanding Sections</h2>
-<p>A Klipper config is made up of sections, each starting with a <code>[section_name]</code>:</p>
-<pre><code class="language-ini">[printer]
+The Config Sections panel lets you enable or disable individual parts of your Klipper configuration.
+
+---
+
+## Understanding Sections
+
+A Klipper config is made up of sections, each starting with a `[section_name]`:
+
+```ini
+[printer]
 kinematics: corexy
 max_velocity: 300
 
@@ -17,63 +19,223 @@ dir_pin: PF12
 #[bltouch]
 #sensor_pin: ^PB7
 #control_pin: PB6
-</code></pre>
-<ul>
-<li><strong>Active sections</strong>: Will be executed by Klipper</li>
-<li><strong>Commented sections</strong> (starting with <code>#</code>): Ignored by Klipper</li>
-</ul>
-<p>The tool parses both active and commented sections, giving you control over what to enable.</p>
-<hr>
-<h2>Section Categories</h2>
-<p>Sections are automatically organized into these categories:</p>
-<h3>Core</h3>
-<p>Essential printer configuration:</p>
+```
 
-Section | Purpose
--- | --
-[printer] | Kinematics and motion limits
-[board_pins] | Pin aliases for the board
-[virtual_sdcard] | Enable printing from SD/USB
-[display] | LCD display configuration
+- **Active sections**: Will be executed by Klipper
+- **Commented sections** (starting with `#`): Ignored by Klipper
 
+The tool parses both active and commented sections, giving you control over what to enable.
 
-<hr>
-<h2>Bulk Operations</h2>
-<h3>Toggle All in Category</h3>
-<p>Click the category header (e.g., "Fans (3)") to toggle all sections in that category.</p>
-<h3>Global All/None</h3>
-<p>Use the buttons in the panel header:</p>
-<ul>
-<li><strong>All</strong>: Enable all sections</li>
-<li><strong>None</strong>: Disable all sections</li>
-</ul>
-<hr>
-<h2>Section Interactions</h2>
-<p>Some sections depend on others:</p>
-<h3>TMC Drivers</h3>
-<p>TMC sections (<code>[tmc2209 stepper_x]</code>) should match enabled steppers:</p>
-<ul>
-<li>If you enable <code>[stepper_x]</code>, enable <code>[tmc2209 stepper_x]</code></li>
-<li>If you disable a stepper, disable its TMC section</li>
-</ul>
-<h3>Probing</h3>
-<p>Probe sections work together:</p>
-<ul>
-<li><code>[probe]</code> or <code>[bltouch]</code> - The probe hardware</li>
-<li><code>[safe_z_home]</code> - Where to home Z (uses probe)</li>
-<li><code>[bed_mesh]</code> - Creates mesh using probe</li>
-<li><code>[z_tilt]</code> - Levels using probe</li>
-</ul>
-<h3>Fans</h3>
-<p>Fan sections may reference other sections:</p>
-<pre><code class="language-ini">[heater_fan hotend_fan]
+---
+
+## Section Categories
+
+Sections are automatically organized into these categories:
+
+### Core
+
+Essential printer configuration:
+
+| Section | Purpose |
+|---------|---------|
+| `[printer]` | Kinematics and motion limits |
+| `[board_pins]` | Pin aliases for the board |
+| `[virtual_sdcard]` | Enable printing from SD/USB |
+| `[display]` | LCD display configuration |
+
+### MCU
+
+Microcontroller definitions:
+
+| Section | Purpose |
+|---------|---------|
+| `[mcu]` | Main board serial/CAN connection |
+| `[mcu name]` | Secondary MCU definitions |
+
+### Steppers
+
+Motor configuration:
+
+| Section | Purpose |
+|---------|---------|
+| `[stepper_x]` | X axis motor |
+| `[stepper_y]` | Y axis motor |
+| `[stepper_z]` | Z axis motor(s) |
+| `[stepper_z1]`, `[stepper_z2]`, etc. | Additional Z motors |
+
+### TMC Drivers
+
+Trinamic driver settings:
+
+| Section | Purpose |
+|---------|---------|
+| `[tmc2209 stepper_x]` | TMC2209 settings for X |
+| `[tmc2130 stepper_x]` | TMC2130 settings for X |
+| `[tmc5160 stepper_x]` | TMC5160 settings for X |
+
+### Extruders
+
+Hotend and filament drive:
+
+| Section | Purpose |
+|---------|---------|
+| `[extruder]` | Primary extruder |
+| `[extruder1]`, `[extruder2]` | Additional extruders |
+| `[tmc2209 extruder]` | Extruder driver settings |
+
+### Heaters
+
+Temperature control:
+
+| Section | Purpose |
+|---------|---------|
+| `[heater_bed]` | Heated bed |
+| `[heater_generic name]` | Chamber heater, etc. |
+
+### Fans
+
+Cooling:
+
+| Section | Purpose |
+|---------|---------|
+| `[fan]` | Part cooling fan |
+| `[heater_fan name]` | Hotend/controller fans |
+| `[fan_generic name]` | Additional fans |
+| `[controller_fan name]` | Electronics cooling |
+
+### Probing
+
+Bed probing and leveling:
+
+| Section | Purpose |
+|---------|---------|
+| `[probe]` | Inductive/capacitive probe |
+| `[bltouch]` | BLTouch/3DTouch servo probe |
+| `[safe_z_home]` | Safe homing position |
+| `[bed_mesh]` | Bed mesh leveling |
+| `[z_tilt]` | Multi-Z motor leveling |
+| `[quad_gantry_level]` | 4-motor gantry leveling |
+| `[screws_tilt_adjust]` | Manual bed screw adjustment |
+
+### Sensors
+
+Temperature and motion sensors:
+
+| Section | Purpose |
+|---------|---------|
+| `[temperature_sensor name]` | Additional temp monitoring |
+| `[adxl345]` | Accelerometer for input shaper |
+| `[resonance_tester]` | Input shaper testing |
+| `[filament_switch_sensor]` | Filament runout detection |
+
+### Lighting
+
+LED control:
+
+| Section | Purpose |
+|---------|---------|
+| `[neopixel name]` | WS2812/SK6812 LEDs |
+| `[dotstar name]` | APA102 LEDs |
+| `[led name]` | Basic LED control |
+
+### Pins
+
+General I/O:
+
+| Section | Purpose |
+|---------|---------|
+| `[output_pin name]` | Controllable output pins |
+
+### Macros
+
+Custom G-code commands:
+
+| Section | Purpose |
+|---------|---------|
+| `[gcode_macro NAME]` | Custom macro definition |
+| `[delayed_gcode name]` | Timed macro execution |
+
+### Menu
+
+Display menu customization:
+
+| Section | Purpose |
+|---------|---------|
+| `[menu name]` | Custom menu items |
+
+### Other
+
+Anything not fitting above categories.
+
+---
+
+## Visual Indicators
+
+### Checkbox States
+
+| State | Meaning |
+|-------|---------|
+| ✅ Checked | Section will be **enabled** in output |
+| ⬜ Unchecked | Section will be **commented out** in output |
+
+### Text Styling
+
+| Style | Meaning |
+|-------|---------|
+| Normal text | Section was active in original config |
+| *Italic text* | Section was commented in original config |
+
+---
+
+## Bulk Operations
+
+### Toggle All in Category
+
+Click the category header (e.g., "Fans (3)") to toggle all sections in that category.
+
+### Global All/None
+
+Use the buttons in the panel header:
+- **All**: Enable all sections
+- **None**: Disable all sections
+
+---
+
+## Section Interactions
+
+Some sections depend on others:
+
+### TMC Drivers
+
+TMC sections (`[tmc2209 stepper_x]`) should match enabled steppers:
+- If you enable `[stepper_x]`, enable `[tmc2209 stepper_x]`
+- If you disable a stepper, disable its TMC section
+
+### Probing
+
+Probe sections work together:
+- `[probe]` or `[bltouch]` - The probe hardware
+- `[safe_z_home]` - Where to home Z (uses probe)
+- `[bed_mesh]` - Creates mesh using probe
+- `[z_tilt]` - Levels using probe
+
+### Fans
+
+Fan sections may reference other sections:
+```ini
+[heater_fan hotend_fan]
 heater: extruder  # References [extruder] section
 heater_temp: 50.0
-</code></pre>
-<hr>
-<h2>Generated vs. Original Sections</h2>
-<p>The tool preserves section content from the original config. When enabled:</p>
-<pre><code class="language-ini"># Original:
+```
+
+---
+
+## Generated vs. Original Sections
+
+The tool preserves section content from the original config. When enabled:
+
+```ini
+# Original:
 #[bltouch]
 #sensor_pin: ^PB7
 #control_pin: PB6
@@ -84,48 +246,57 @@ heater_temp: 50.0
 sensor_pin: ^PB7
 control_pin: PB6
 x_offset: -40  # Updated by probe offset setting
-</code></pre>
-<p>When disabled:</p>
-<pre><code class="language-ini"># Generated (disabled):
+```
+
+When disabled:
+
+```ini
+# Generated (disabled):
 #[bltouch]
 #sensor_pin: ^PB7
 #control_pin: PB6
 #x_offset: -40
-</code></pre>
-<hr>
-<h2>Secondary MCU Integration</h2>
-<p>When you add a [[Secondary MCUs|Secondary MCU]] that handles certain functions, related sections in the main config are automatically:</p>
-<ol>
-<li>Commented out</li>
-<li>Marked with a note: <code># MOVED TO SECONDARY MCU: EBBCan</code></li>
-</ol>
-<p>Example:</p>
-<pre><code class="language-ini"># [extruder]  # MOVED TO SECONDARY MCU: EBBCan
+```
+
+---
+
+## Secondary MCU Integration
+
+When you add a [[Secondary MCUs|Secondary MCU]] that handles certain functions, related sections in the main config are automatically:
+
+1. Commented out
+2. Marked with a note: `# MOVED TO SECONDARY MCU: EBBCan`
+
+Example:
+```ini
+# [extruder]  # MOVED TO SECONDARY MCU: EBBCan
 # step_pin: PE2
 # ...
 
 # The actual extruder config is in the Secondary MCU section
-</code></pre>
-<hr>
-<h2>Tips</h2>
-<h3>Minimal Config</h3>
-<p>For troubleshooting, start with just:</p>
-<ul>
-<li><code>[mcu]</code></li>
-<li><code>[printer]</code></li>
-<li><code>[stepper_x]</code>, <code>[stepper_y]</code>, <code>[stepper_z]</code></li>
-<li>TMC sections for enabled steppers</li>
-<li><code>[extruder]</code></li>
-<li><code>[heater_bed]</code></li>
-</ul>
-<h3>Incremental Enabling</h3>
-<ol>
-<li>Start minimal</li>
-<li>Verify printer works</li>
-<li>Enable more features one at a time</li>
-<li>Test after each addition</li>
-</ol>
-<h3>Commented Sections as Templates</h3>
-<p>Originally-commented sections (shown in italics) are often templates or optional features. Enable them when you need that functionality.</p></body></html><!--EndFragment-->
-</body>
-</html>
+```
+
+---
+
+## Tips
+
+### Minimal Config
+
+For troubleshooting, start with just:
+- `[mcu]`
+- `[printer]`
+- `[stepper_x]`, `[stepper_y]`, `[stepper_z]`
+- TMC sections for enabled steppers
+- `[extruder]`
+- `[heater_bed]`
+
+### Incremental Enabling
+
+1. Start minimal
+2. Verify printer works
+3. Enable more features one at a time
+4. Test after each addition
+
+### Commented Sections as Templates
+
+Originally-commented sections (shown in italics) are often templates or optional features. Enable them when you need that functionality.
