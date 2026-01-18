@@ -7,6 +7,7 @@
 ### 🚀 Getting Started
 - [[Quick Start Guide]]
 - [[Understanding the Interface]]
+- [[Generating Your First Config]]
 
 ---
 
@@ -24,12 +25,14 @@
 - [[Multi-MCU Configurations]]
 - [[Sensorless Homing Setup]]
 - [[Multiple Z Motors]]
+- [[Custom Board Configs]]
 
 ---
 
 ### 🤝 Contributing
 - [[How to Contribute]]
 - [[Adding Board Configs]]
+- [[Development Setup]]
 
 ---
 
