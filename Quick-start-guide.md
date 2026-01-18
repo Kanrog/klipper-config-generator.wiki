@@ -23,7 +23,6 @@
 </ul>
 </li>
 </ol>
-<p><img src="https://claude.ai/chat/images/board-selection.png" alt="Board Selection Panel"></p>
 <h3>2. Configure Printer Setup</h3>
 <p>In the <strong>Printer Setup</strong> panel:</p>
 
