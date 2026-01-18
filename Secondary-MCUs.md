@@ -1,84 +1,212 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>Secondary MCUs</h1>
-<p>The Secondary MCUs panel lets you add additional microcontrollers to your Klipper setup.</p>
-<hr>
-<h2>Why Use Secondary MCUs?</h2>
-<h3>Additional Stepper Drivers</h3>
-<p>When your main board doesn't have enough drivers:</p>
-<ul>
-<li>Quad Z motors on a 5-driver board</li>
-<li>Dual extruders</li>
-<li>AWD (all-wheel drive) setups</li>
-</ul>
-<h3>CAN Toolhead Boards</h3>
-<p>Modern toolhead boards connect via CAN bus:</p>
-<ul>
-<li>Cleaner wiring (single cable to toolhead)</li>
-<li>Reduced toolhead mass</li>
-<li>Easier maintenance</li>
-</ul>
-<h3>Host MCU (Raspberry Pi)</h3>
-<p>Use your Pi's GPIO for:</p>
-<ul>
-<li>Accelerometer (ADXL345) via SPI</li>
-<li>Additional sensors</li>
-<li>Relay control</li>
-<li>Power management</li>
-</ul>
-<hr>
-<h2>Adding Secondary MCUs</h2>
-<h3>From Presets</h3>
-<p>Select a preset from the dropdown:</p>
-<p><strong>CAN Toolhead Boards:</strong></p>
-<ul>
-<li>BTT EBB36 v1.2</li>
-<li>BTT EBB42 v1.2</li>
-<li>BTT EBB36 v1.1</li>
-<li>Mellow SHT36/42</li>
-<li>Duet3 1LC</li>
-</ul>
-<p><strong>Expansion Boards:</strong></p>
-<ul>
-<li>Opens a dialog to select any board from the list</li>
-</ul>
-<p><strong>Host / Other:</strong></p>
-<ul>
-<li>Raspberry Pi (Host MCU)</li>
-<li>MMU/ERCF Board</li>
-</ul>
-<h3>Upload Custom Config</h3>
-<p>Click <strong>📁 Upload board config</strong> to use any <code>.cfg</code> file as a secondary MCU.</p>
-<hr>
-<h2>MCU Configuration</h2>
-<p>Each secondary MCU has these settings:</p>
-<h3>MCU Name</h3>
-<p>The name used in Klipper config (no spaces allowed):</p>
-<ul>
-<li><code>EBBCan</code> - for toolhead boards</li>
-<li><code>z_mcu</code> - for expansion boards</li>
-<li><code>host</code> - for Raspberry Pi</li>
-</ul>
-<p>This name prefixes all pins: <code>EBBCan:PA0</code>, <code>z_mcu:PB3</code></p>
-<h3>Connection Type</h3>
+The Secondary MCUs panel lets you add additional microcontrollers to your Klipper setup.
 
-Type | Use Case
--- | --
-USB Serial | Standard USB connection
-CAN Bus | CAN toolhead boards, CAN expansion
-Linux MCU | Raspberry Pi as MCU
+---
 
+## Why Use Secondary MCUs?
 
-<hr>
-<h2>Generated Configuration</h2>
-<p>When you generate the config, secondary MCUs produce:</p>
-<h3>MCU Definition</h3>
-<pre><code class="language-ini">[mcu EBBCan]
+### Additional Stepper Drivers
+
+When your main board doesn't have enough drivers:
+- Quad Z motors on a 5-driver board
+- Dual extruders
+- AWD (all-wheel drive) setups
+
+### CAN Toolhead Boards
+
+Modern toolhead boards connect via CAN bus:
+- Cleaner wiring (single cable to toolhead)
+- Reduced toolhead mass
+- Easier maintenance
+
+### Host MCU (Raspberry Pi)
+
+Use your Pi's GPIO for:
+- Accelerometer (ADXL345) via SPI
+- Additional sensors
+- Relay control
+- Power management
+
+---
+
+## Adding Secondary MCUs
+
+### From Presets
+
+Select a preset from the dropdown:
+
+**CAN Toolhead Boards:**
+- BTT EBB36 v1.2
+- BTT EBB42 v1.2
+- BTT EBB36 v1.1
+- Mellow SHT36/42
+- Duet3 1LC
+
+**Expansion Boards:**
+- Opens a dialog to select any board from the list
+
+**Host / Other:**
+- Raspberry Pi (Host MCU)
+- MMU/ERCF Board
+
+### Upload Custom Config
+
+Click **📁 Upload board config** to use any `.cfg` file as a secondary MCU.
+
+---
+
+## MCU Configuration
+
+Each secondary MCU has these settings:
+
+### MCU Name
+
+The name used in Klipper config (no spaces allowed):
+- `EBBCan` - for toolhead boards
+- `z_mcu` - for expansion boards
+- `host` - for Raspberry Pi
+
+This name prefixes all pins: `EBBCan:PA0`, `z_mcu:PB3`
+
+### Connection Type
+
+| Type | Use Case |
+|------|----------|
+| **USB Serial** | Standard USB connection |
+| **CAN Bus** | CAN toolhead boards, CAN expansion |
+| **Linux MCU** | Raspberry Pi as MCU |
+
+### Connection String
+
+**For USB Serial:**
+```
+/dev/serial/by-id/usb-Klipper_stm32f446xx_12345-if00
+```
+
+Find your serial with:
+```bash
+ls /dev/serial/by-id/
+```
+
+**For CAN Bus:**
+```
+0e0d81e4210c
+```
+
+Find your UUID with:
+```bash
+~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0
+```
+
+**For Linux MCU:**
+```
+/tmp/klipper_host_mcu
+```
+(Automatically set)
+
+---
+
+## MCU Functions
+
+Expand the **🎛️ Functions** section to configure what hardware this MCU controls.
+
+### Function Categories
+
+#### ⚙️ Stepper Motors
+
+| Function | Description |
+|----------|-------------|
+| X Stepper | Control X axis from this MCU |
+| Y Stepper | Control Y axis from this MCU |
+| Z Stepper | Control Z axis from this MCU |
+| Z1/Z2/Z3 Stepper | Additional Z motors |
+| Extruder | Main extruder motor |
+| Extruder 2 | Second extruder motor |
+
+#### 🔥 Heaters
+
+| Function | Description |
+|----------|-------------|
+| Hotend Heater | Nozzle heater |
+| Heated Bed | Bed heater (rare on secondary) |
+| Chamber Heater | Enclosure heating |
+
+#### 💨 Fans
+
+| Function | Description |
+|----------|-------------|
+| Part Cooling Fan | Print cooling |
+| Hotend Fan | Heatsink cooling |
+| Controller Fan | Electronics cooling |
+| Exhaust Fan | Enclosure exhaust |
+| Nevermore/Filter Fan | Air filtration |
+
+#### 🌡️ Temperature Sensors
+
+| Function | Description |
+|----------|-------------|
+| Hotend Thermistor | Nozzle temperature |
+| Bed Thermistor | Bed temperature |
+| Chamber Sensor | Enclosure temperature |
+| MCU Temperature | Board temperature monitoring |
+
+#### 📍 Probing
+
+| Function | Description |
+|----------|-------------|
+| Z Probe (Inductive/Capacitive) | Standard probe |
+| BLTouch | Servo probe |
+| Voron Tap | Nozzle-contact probe |
+| Endstop Switches | Physical endstops |
+
+#### 💡 LEDs
+
+| Function | Description |
+|----------|-------------|
+| Toolhead LEDs (Stealthburner) | Neopixel LEDs on toolhead |
+| Case/Chamber LEDs | Enclosure lighting |
+| Status LED | Simple indicator LED |
+
+#### 📊 Accelerometer
+
+| Function | Description |
+|----------|-------------|
+| ADXL345 | Common accelerometer |
+| LIS2DW | Alternative accelerometer |
+
+#### 🧵 Filament Sensor
+
+| Function | Description |
+|----------|-------------|
+| Switch Sensor | Simple presence detection |
+| Motion Sensor (Encoder) | Detects filament movement |
+
+#### 🔌 GPIO Pins
+
+| Function | Description |
+|----------|-------------|
+| Relay Control | Switch high-power devices |
+| Physical Buttons | User input buttons |
+| Power Control | PSU on/off control |
+
+---
+
+## Generated Configuration
+
+When you generate the config, secondary MCUs produce:
+
+### MCU Definition
+
+```ini
+[mcu EBBCan]
 canbus_uuid: 0e0d81e4210c
-</code></pre>
-<h3>Function Sections</h3>
-<p>Based on selected functions:</p>
-<pre><code class="language-ini"># ---- Steppers on EBBCan ----
+```
+
+### Function Sections
+
+Based on selected functions:
+
+```ini
+# ---- Steppers on EBBCan ----
 [extruder]
 step_pin: EBBCan:PD0
 dir_pin: EBBCan:PD1
@@ -104,88 +232,108 @@ pin: EBBCan:PA1
 pin: EBBCan:PA0
 heater: extruder
 heater_temp: 50.0
-</code></pre>
-<h3>Pin Mapping</h3>
-<p>If you selected a board config (preset or uploaded), the tool attempts to map pins from that config to your selected functions.</p>
-<p>For example, if EBB36 has:</p>
-<pre><code class="language-ini"># In EBB36 config:
+```
+
+### Pin Mapping
+
+If you selected a board config (preset or uploaded), the tool attempts to map pins from that config to your selected functions.
+
+For example, if EBB36 has:
+```ini
+# In EBB36 config:
 [extruder]
 step_pin: PD0
-</code></pre>
-<p>The tool generates:</p>
-<pre><code class="language-ini"># In output:
+```
+
+The tool generates:
+```ini
+# In output:
 [extruder]
 step_pin: EBBCan:PD0  # Prefixed with MCU name
-</code></pre>
-<hr>
-<h2>Main Config Integration</h2>
-<p>When a secondary MCU handles a function, the main config sections are:</p>
-<ol>
-<li><strong>Commented out</strong> with <code>#</code></li>
-<li><strong>Annotated</strong> with the MCU name</li>
-</ol>
-<pre><code class="language-ini"># [extruder]  # MOVED TO SECONDARY MCU: EBBCan
+```
+
+---
+
+## Main Config Integration
+
+When a secondary MCU handles a function, the main config sections are:
+
+1. **Commented out** with `#`
+2. **Annotated** with the MCU name
+
+```ini
+# [extruder]  # MOVED TO SECONDARY MCU: EBBCan
 # step_pin: PE2
 # dir_pin: PE3
 # ...
-</code></pre>
-<p>This prevents duplicate section errors while documenting what moved.</p>
-<hr>
-<h2>Common Setups</h2>
-<h3>EBB36 Toolhead</h3>
-<p><strong>Functions to enable:</strong></p>
-<ul>
-<li>⚙️ Extruder</li>
-<li>🔥 Hotend Heater</li>
-<li>💨 Part Cooling Fan, Hotend Fan</li>
-<li>🌡️ Hotend Thermistor</li>
-<li>📍 Z Probe (if on toolhead)</li>
-<li>📊 ADXL345 (if equipped)</li>
-</ul>
-<h3>Raspberry Pi Host MCU</h3>
-<p><strong>Functions to enable:</strong></p>
-<ul>
-<li>📊 ADXL345 (via SPI)</li>
-<li>🌡️ Chamber Sensor (via GPIO)</li>
-<li>🔌 Power Control (GPIO relay)</li>
-</ul>
-<p><strong>Setup required:</strong></p>
-<pre><code class="language-bash">cd ~/klipper/
+```
+
+This prevents duplicate section errors while documenting what moved.
+
+---
+
+## Common Setups
+
+### EBB36 Toolhead
+
+**Functions to enable:**
+- ⚙️ Extruder
+- 🔥 Hotend Heater
+- 💨 Part Cooling Fan, Hotend Fan
+- 🌡️ Hotend Thermistor
+- 📍 Z Probe (if on toolhead)
+- 📊 ADXL345 (if equipped)
+
+### Raspberry Pi Host MCU
+
+**Functions to enable:**
+- 📊 ADXL345 (via SPI)
+- 🌡️ Chamber Sensor (via GPIO)
+- 🔌 Power Control (GPIO relay)
+
+**Setup required:**
+```bash
+cd ~/klipper/
 sudo cp ./scripts/klipper-mcu.service /etc/systemd/system/
 sudo systemctl enable klipper-mcu.service
 make menuconfig  # Select Linux process
 make
 sudo service klipper-mcu start
-</code></pre>
-<h3>Expansion Board for Extra Z Motors</h3>
-<p><strong>Functions to enable:</strong></p>
-<ul>
-<li>⚙️ Z1, Z2 Steppers (or more)</li>
-<li>💨 Controller Fan (optional)</li>
-</ul>
-<hr>
-<h2>Troubleshooting</h2>
-<h3>"MCU 'xxx' not found"</h3>
-<p>The MCU isn't connecting:</p>
-<ul>
-<li>Verify serial path or CAN UUID</li>
-<li>Check physical connections</li>
-<li>For CAN: verify <code>can0</code> interface is up</li>
-</ul>
-<h3>Duplicate Section Error</h3>
-<p>A section exists in both main and secondary config:</p>
-<ul>
-<li>The tool should comment out main config sections</li>
-<li>Manually check for duplicates</li>
-</ul>
-<h3>"Unknown pin chip name"</h3>
-<p>Pin prefix doesn't match MCU name:</p>
-<ul>
-<li>Verify MCU name matches pin prefix</li>
-<li>Check for typos</li>
-</ul>
-<h3>CAN Bus Issues</h3>
-<pre><code class="language-bash"># Check CAN interface
+```
+
+### Expansion Board for Extra Z Motors
+
+**Functions to enable:**
+- ⚙️ Z1, Z2 Steppers (or more)
+- 💨 Controller Fan (optional)
+
+---
+
+## Troubleshooting
+
+### "MCU 'xxx' not found"
+
+The MCU isn't connecting:
+- Verify serial path or CAN UUID
+- Check physical connections
+- For CAN: verify `can0` interface is up
+
+### Duplicate Section Error
+
+A section exists in both main and secondary config:
+- The tool should comment out main config sections
+- Manually check for duplicates
+
+### "Unknown pin chip name"
+
+Pin prefix doesn't match MCU name:
+- Verify MCU name matches pin prefix
+- Check for typos
+
+### CAN Bus Issues
+
+```bash
+# Check CAN interface
 ip link show can0
 
 # Bring up CAN interface
@@ -193,6 +341,4 @@ sudo ip link set can0 up type can bitrate 1000000
 
 # Query for devices
 ~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0
-</code></pre></body></html><!--EndFragment-->
-</body>
-</html>
+```
