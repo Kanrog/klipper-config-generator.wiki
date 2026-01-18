@@ -1,5 +1,3 @@
-# Quick Start Guide
-
 Get up and running with the Fairline Klipper Config Generator in just a few steps.
 
 ---
