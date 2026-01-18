@@ -34,7 +34,7 @@
 ---
 
 ### 📚 Resources
-- [[Live Tool](https://kanrog.github.io/klipper-config-generator/)](https://kanrog.github.io/klipper-config-generator/)
-- [[GitHub Repository](https://github.com/Kanrog/klipper-config-generator)](https://github.com/Kanrog/klipper-config-generator)
-- [[Report Issues](https://github.com/Kanrog/klipper-config-generator/issues)](https://github.com/Kanrog/klipper-config-generator/issues)
-- [[Klipper Documentation](https://www.klipper3d.org/Config_Reference.html)](https://www.klipper3d.org/Config_Reference.html)
+- **[[Live Tool](https://kanrog.github.io/klipper-config-generator/)](https://kanrog.github.io/klipper-config-generator/)**
+- **[[GitHub Repository](https://github.com/Kanrog/klipper-config-generator)](https://github.com/Kanrog/klipper-config-generator)**
+- **[[Report Issues](https://github.com/Kanrog/klipper-config-generator/issues)](https://github.com/Kanrog/klipper-config-generator/issues)**
+- **[[Klipper Documentation](https://www.klipper3d.org/Config_Reference.html)](https://www.klipper3d.org/Config_Reference.html)**
