@@ -1,5 +1,3 @@
-# How to Contribute
-
 The Fairline Klipper Config Generator is an open-source project that welcomes contributions from the community.
 
 ---
