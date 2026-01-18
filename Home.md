@@ -1,99 +1,79 @@
-# Quick Start Guide
-Get up and running with the Fairline Klipper Config Generator in just a few steps.
+# Fairline Klipper Config Generator
 
-## Prerequisites
-Before using this tool, you should have:
+Welcome to the **Fairline Klipper Config Generator** wiki! This tool helps you create Klipper configuration files for your 3D printer by providing a visual interface to customize settings based on your motherboard and hardware setup.
 
-Basic understanding of Klipper firmware
-Knowledge of your printer's motherboard model
-Understanding of your printer's mechanical setup (kinematics, bed size, etc.)
+> ⚠️ **Work in Progress**: This tool is under active development. If you're new to Klipper, please wait for a stable release or use official Klipper documentation.
 
+---
 
-## Step-by-Step Guide
-### 1. Select Your Board
+## Quick Links
 
-* Open the Klipper Config Generator
-* In the Board Selection panel (left sidebar):
+- 🌐 [[Live Tool](https://kanrog.github.io/klipper-config-generator/)](https://kanrog.github.io/klipper-config-generator/)
+- 📦 [[GitHub Repository](https://github.com/Kanrog/klipper-config-generator)](https://github.com/Kanrog/klipper-config-generator)
+- 🐛 [[Report Issues](https://github.com/Kanrog/klipper-config-generator/issues)](https://github.com/Kanrog/klipper-config-generator/issues)
 
-> - Use the search box to filter boards
-> - Select your motherboard from the dropdown
-> - Alternatively, click "Upload custom .cfg" to use your own base config
+---
 
+## Wiki Contents
 
-### 2. Configure Printer Setup
-* In the Printer Setup panel:
-> - Kinematics - Select your printer's motion system (Cartesian, CoreXY, Delta, etc.)
-> - Bed Size - Enter your print area dimensions in mm
-> - Z Motors - Select number of Z motors (Single, Dual, Triple, Quad)
+### Getting Started
+- [[Quick Start Guide]]
+- [[Understanding the Interface]]
+- [[Generating Your First Config]]
 
+### Features
+- [[Board Selection]]
+- [[Printer Setup Options]]
+- [[Endstops and Homing]]
+- [[Config Sections]]
+- [[Include Files]]
+- [[Secondary MCUs]]
 
-### 3. Set Up Endstops & Homing
-* Configure how your printer homes:
+### Advanced Topics
+- [[Multi-MCU Configurations]]
+- [[Sensorless Homing Setup]]
+- [[Multiple Z Motors]]
+- [[Custom Board Configs]]
 
-> - X/Y Endstop Position: Min (0) or Max
-> - Z Endstop Type: Physical switch or probe
-> - Sensorless Homing: Enable if using TMC driver stallguard
+### Contributing
+- [[How to Contribute]]
+- [[Adding Board Configs]]
+- [[Development Setup]]
 
+---
 
-### 4. Select Config Sections
-* In the center panel, you'll see all available config sections organized by category:
+## What Does This Tool Do?
 
-> - ✅ Checked = Section will be enabled in output
-> - ⬜ Unchecked = Section will be commented out
-> - _Italicized sections_ were originally commented in the base config
+Setting up Klipper requires a `printer.cfg` file that tells the firmware about your hardware. This tool simplifies that process by:
 
-Use the All/None buttons to quickly select or deselect sections.
+1. **Starting from a base config** - Select your motherboard from a list of supported boards
+2. **Visual section management** - Enable/disable config sections with checkboxes
+3. **Automatic adjustments** - Bed size, endstop positions, and probe offsets are calculated
+4. **Multi-MCU support** - Add toolhead boards, expansion boards, or Raspberry Pi as secondary MCUs
+5. **Include file management** - Easily add common includes like mainsail.cfg or macros.cfg
 
+---
 
-### 5. Add Include Files (Optional)
-* Add common include files like:
+## Important Safety Notice
 
-> - mainsail.cfg or fluidd.cfg for web interface macros
-> - macros.cfg for custom macros
-> - KAMP_Settings.cfg for adaptive meshing
+⚠️ **Always verify your configuration before use!**
 
+- Check all pin assignments before powering motors or heaters
+- Incorrect pins can damage your printer or cause fires
+- Test carefully: home each axis individually, verify motor directions
+- Heat components slowly and monitor temperatures
+- Keep a fire extinguisher nearby when testing new configurations
 
-### 6. Add Secondary MCUs (Optional)
-* If you have additional boards:
+---
 
-> - CAN toolhead boards (EBB36, EBB42, SHT36)
-> - Expansion boards for more stepper drivers
-> - Raspberry Pi as host MCU for GPIO/accelerometer
+## Support the Project
 
-### 7. Generate & Download
-* Click the ⚡ Generate button
-* Accept the disclaimer (first time only per session)
-* Review the generated config in the right panel
-* Click 💾 Download to save as printer.cfg
+If you find this tool useful:
+- ⭐ Star the repository on GitHub
+- 🐛 Report bugs and issues
+- 💡 Suggest new features
+- 🤝 Contribute board configs or code improvements
 
+---
 
-### After Downloading
-
-* Review the config - Look for any CHANGE_ME placeholders
-* Verify pin assignments - Cross-reference with your board's pinout
-* Upload to your printer - Place in Klipper's config directory
-
-* Test carefully:
-> - Check endstop triggers with QUERY_ENDSTOPS
-> - Test motor directions one axis at a time
-> - Verify heater function with low temperatures first
-
-
-
-
-## Common Issues
-* "Insufficient Stepper Drivers" Warning
-Your configuration requires more drivers than the board has. Solutions:
-> - Add a secondary MCU (expansion board)
-> - Reduce Z motor count
-> - Use a board with more drivers
-
-* Sensorless Homing Warning
-The base config uses sensorless homing but you disabled it. You'll need to:
-> - Add physical endstop pin definitions, OR
-> - Re-enable sensorless homing
-
-* Missing Sections
-If expected sections are missing:
-> - Check that you selected them in the Config Sections panel
-> - The base config may not include that feature
+*Created by Kanrog Creations*
