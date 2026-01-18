@@ -8,9 +8,10 @@ Welcome to the **Fairline Klipper Config Generator** wiki! This tool helps you c
 
 ## Quick Links
 
-- 🌐 [[Live Tool](https://kanrog.github.io/klipper-config-generator/)](https://kanrog.github.io/klipper-config-generator/)
-- 📦 [[GitHub Repository](https://github.com/Kanrog/klipper-config-generator)](https://github.com/Kanrog/klipper-config-generator)
-- 🐛 [[Report Issues](https://github.com/Kanrog/klipper-config-generator/issues)](https://github.com/Kanrog/klipper-config-generator/issues)
+- <a href="https://kanrog.github.io/klipper-config-generator/">Live Tool</a>
+- <a href="https://github.com/Kanrog/klipper-config-generator">GitHub Repository</a>
+- <a href="https://github.com/Kanrog/klipper-config-generator/issues">Report Issues</a>
+- <a href="https://www.klipper3d.org/Config_Reference.html">Klipper Documentation</a>
 
 ---
 
